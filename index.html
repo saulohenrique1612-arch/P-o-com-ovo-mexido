@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso Restrito</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #080808;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #444;
+      border-radius: 12px;
+      background: #111;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
+    }
+
+    .icon {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 25px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #050505;
+      color: white;
+      outline: none;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: none;
+      border-radius: 6px;
+      background: white;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #resultado {
+      display: none;
+      margin-top: 25px;
+    }
+
+    #erro {
+      color: #ff4444;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .pista {
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #080808;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div id="login">
+      <div class="icon">🔒</div>
+
+      <h1>ACESSO RESTRITO</h1>
+
+      <div class="status">
+        SISTEMA CONFIDENCIAL
+      </div>
+
+      <input
+        type="password"
+        id="senha"
+        placeholder="Digite a senha"
+      >
+
+      <button onclick="verificarSenha()">
+        ACESSAR
+      </button>
+
+      <div id="erro">
+        ❌ SENHA INCORRETA
+      </div>
+    </div>
+
+    <div id="resultado">
+      <div class="icon">🟢</div>
+
+      <h1>ACESSO LIBERADO</h1>
+
+      <div class="pista">
+        🔎 Parabéns. Você encontrou a senha.<br><br>
+        Agora procure pela próxima pista...
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const senhaCorreta = "1234";
+
+    function verificarSenha() {
+      const senha = document.getElementById("senha").value;
+      const erro = document.getElementById("erro");
+
+      if (senha === senhaCorreta) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("resultado").style.display = "block";
+      } else {
+        erro.style.display = "block";
+      }
+    }
+
+    document.getElementById("senha").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        verificarSenha();
+      }
+    });
+  </script>
+
+</body>
+</html>
